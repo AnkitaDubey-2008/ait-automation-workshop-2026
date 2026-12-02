@@ -48,19 +48,19 @@
             {
               "id": "field-title",
               "name": "title",
-              "value": "={{ \$json.title }}",
+              "value": "={{ $json.title }}",
               "type": "string"
             },
             {
               "id": "field-link",
               "name": "link",
-              "value": "={{ \$json.link }}",
+              "value": "={{ $json.link }}",
               "type": "string"
             },
             {
               "id": "field-date",
               "name": "pubDate",
-              "value": "={{ \$json.pubDate }}",
+              "value": "={{ $json.pubDate }}",
               "type": "string"
             }
           ]
