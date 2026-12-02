@@ -13,6 +13,13 @@ Welcome! This repository is your single home base for the entire workshop. You d
 
 ---
 
+## Tutorial Videos
+Missed a step or want to revisit a topic? Watch the workshop tutorial videos anytime in our public Google Drive folder:
+
+👉 [Watch the Tutorial Videos](https://drive.google.com/drive/folders/1HlDOPwm6BCn-nvU4roT62nkSwR1cJhE3?usp=sharing)
+
+---
+
 ## Your Daily Lab Missions
 - **Day 1 (Setup):** Star this repo, verify your GitHub login, and explore how a workflow moves data from start to finish.
 - **Day 2 (In-Class Digest):** Fetch live tech articles in n8n using an RSS/HTTP node, split the items, and extract `title` and `link`.
