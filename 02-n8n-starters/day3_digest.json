@@ -1,0 +1,240 @@
+{
+  "name": "filter-reduplicate day-3",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        16
+      ],
+      "id": "f5673bfc-4239-4e40-b209-b4475cc11ecc",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://hnrss.org/frontpage",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        16
+      ],
+      "id": "88fafd65-3798-47fc-a55a-61456561ac51",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.xml",
+      "typeVersion": 1,
+      "position": [
+        448,
+        16
+      ],
+      "id": "90756e3b-06e7-47ca-b3cb-e3ff8a9c28a2",
+      "name": "XML"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "rss.channel.item",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        16
+      ],
+      "id": "b6254050-8dac-4906-9606-be554f2b3818",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e517d84b-7026-4f59-b76b-532918b215eb",
+              "name": "title",
+              "value": "={{$json.title  }}",
+              "type": "string"
+            },
+            {
+              "id": "7b46a969-7434-47b2-866c-74bd776f9c6b",
+              "name": "link",
+              "value": "={{ $json.link  }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        16
+      ],
+      "id": "fd07af6b-13db-45a6-82da-48520897acf8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b5896bf2-f4ad-4484-a489-f5377a466084",
+              "leftValue": "={{ $json.title  }}",
+              "rightValue": "AI",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1120,
+        16
+      ],
+      "id": "93f06e97-181f-4588-93db-953c89f60292",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "link",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        16
+      ],
+      "id": "6b56a10a-5ad7-4911-9d76-a7cdf306e777",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "# Get all incoming items\nitems = _items\n\n# Select keyword\nkeyword = \"AI\"\n\n# Store filtered and unique articles\nresults = []\nseen_links = set()\n\nfor item in items:\n\n    data = item[\"json\"]\n\n    title = data.get(\"title\", \"\")\n    link = data.get(\"link\", \"\")\n\n    # Filter articles by keyword\n    if keyword.lower() not in title.lower():\n        continue\n\n    # Remove duplicate links\n    if link in seen_links:\n        continue\n\n    seen_links.add(link)\n\n    # Add clean article\n    results.append({\n        \"json\": {\n            \"sr_no\": len(results) + 1,\n            \"title\": title,\n            \"link\": link\n        }\n    })\n\nreturn results"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        16
+      ],
+      "id": "b957c406-b52f-4b58-84c6-abdd14ab74a0",
+      "name": "Code in Python"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "XML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "XML": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6d84de83-72dc-4d25-a771-b3f4e8e4c059",
+  "meta": {
+    "instanceId": "e7b91bfc909a5c8b73c210c07f3aca21ee93d3c7bfcf5f69be460531fb8432b6"
+  },
+  "nodeGroups": [],
+  "id": "qpESQzlWrctVaG2o",
+  "tags": []
+}
