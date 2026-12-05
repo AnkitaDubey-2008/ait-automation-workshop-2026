@@ -1,8 +1,8 @@
-# Day 5 --- Send the AI News Digest Through Gmail
+# Day 5  Send the AI News Digest Through Gmail
 
 ## Before you begin
 
-**Complete Day 3 first.** Follow `day-3.md` and make sure your
+**Complete Day 3 first.** Follow `day3_inst.md` and make sure your
 RSS-to-Groq workflow is working.
 
 You do not need to rebuild or reread the Day 3 steps. Day 3 already
